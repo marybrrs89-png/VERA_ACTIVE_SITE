@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÉRA ACTIVE | Movimento, com elegância.</title>
+
+  <!-- Fontes do Google (se ficarem sem internet, o navegador usa fontes padrão) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="cabecalho">
+    <a href="#inicio" class="logo">VÉRA ACTIVE</a>
+
+    <nav class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#colecao">Coleção</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+
+    <a href="#carrinho" class="botao-carrinho">
+      Carrinho (<span id="contador-carrinho">0</span>)
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ========== BANNER PRINCIPAL ========== -->
+    <section id="inicio" class="banner">
+      <div class="banner-texto">
+        <p class="frase-marca">Movimento, com elegância.</p>
+        <h1>Seu movimento.<br>Seu estilo.</h1>
+        <p class="banner-descricao">Peças que acompanham sua força, sua rotina e sua essência.</p>
+        <a href="#colecao" class="botao">Conhecer coleção</a>
+      </div>
+      <!-- A foto do banner fica em imagens/banner.jpg -->
+      <div class="banner-imagem"></div>
+    </section>
+
+    <!-- ========== CATÁLOGO DE PRODUTOS ========== -->
+    <section id="colecao" class="secao">
+      <h2 class="titulo-secao">Coleção</h2>
+      <p class="subtitulo-secao">Escolha a cor e o tamanho antes de adicionar ao carrinho.</p>
+
+      <!-- Os cards são criados pelo JavaScript -->
+      <div id="lista-produtos" class="lista-produtos"></div>
+    </section>
+
+    <!-- ========== CARRINHO ========== -->
+    <section id="carrinho" class="secao secao-clara">
+      <h2 class="titulo-secao">Seu carrinho</h2>
+
+      <div id="itens-carrinho"></div>
+
+      <div class="resumo">
+        <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+        <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
+      </div>
+    </section>
+
+    <!-- ========== FINALIZAÇÃO DA COMPRA ========== -->
+    <section id="checkout" class="secao">
+      <h2 class="titulo-secao">Finalizar compra</h2>
+
+      <div class="formulario">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Seu nome completo">
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seuemail@exemplo.com">
+
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" placeholder="000.000.000-00">
+
+        <label for="endereco">Endereço</label>
+        <input type="text" id="endereco" placeholder="Rua, número, bairro">
+
+        <div class="linha-dupla">
+          <div>
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" placeholder="Cidade">
+          </div>
+          <div>
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" placeholder="00000-000">
+          </div>
+        </div>
+
+        <p class="rotulo">Forma de pagamento</p>
+        <div class="pagamentos">
+          <button type="button" class="botao-pagamento" onclick="escolherPagamento('Pix')">Pix</button>
+          <button type="button" class="botao-pagamento" onclick="escolherPagamento('Cartão de crédito')">Cartão de crédito</button>
+          <button type="button" class="botao-pagamento" onclick="escolherPagamento('Boleto bancário')">Boleto bancário</button>
+        </div>
+        <p id="pagamento-selecionado" class="pagamento-texto">Nenhum método selecionado.</p>
+        <p class="aviso-demo">Pagamento apenas demonstrativo. Não pedimos dados de cartão.</p>
+
+        <p id="erro-checkout" class="erro"></p>
+        <button type="button" class="botao botao-grande" onclick="finalizarPedido()">Finalizar pedido</button>
+      </div>
+
+      <!-- Mensagem de sucesso (começa escondida) -->
+      <div id="mensagem-sucesso" class="sucesso escondido"></div>
+    </section>
+
+    <!-- ========== SOBRE A MARCA ========== -->
+    <section id="sobre" class="secao sobre">
+      <h2 class="titulo-secao">Mais do que vestir. Uma forma de se sentir.</h2>
+      <p class="texto-sobre">
+        A VÉRA ACTIVE nasceu para mulheres que encontram no movimento uma forma de expressão.
+        Criamos peças que unem conforto, funcionalidade e elegância, acompanhando você em cada
+        momento da sua rotina.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="rodape">
+    <div class="rodape-colunas">
+      <div>
+        <h3>VÉRA ACTIVE</h3>
+        <p>Movimento, com elegância.</p>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p>Instagram: @veraactive</p>
+        <p>WhatsApp: (11) 99999-0000</p>
+      </div>
+      <div>
+        <h3>Entrega</h3>
+        <p>Enviamos para todo o Brasil em até 10 dias úteis.</p>
+      </div>
+      <div>
+        <h3>Troca</h3>
+        <p>Primeira troca grátis em até 30 dias após o recebimento.</p>
+      </div>
+    </div>
+    <p class="direitos">© 2026 VÉRA ACTIVE. Todos os direitos reservados. Loja fictícia criada para estudo.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
